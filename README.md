@@ -1,5 +1,8 @@
 # HealthZone — Personal Health Assistant Dashboard
 
+**Ao vivo:** [https://project-54dd8.vercel.app](https://project-54dd8.vercel.app)  
+Portfólio: [danielpro.dev](https://danielpro.dev)
+
 A modern, full-stack personal wellness dashboard built with React + Vite + TypeScript (frontend) and Express + SQLite (backend).
 
 ## Features
