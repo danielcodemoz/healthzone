@@ -39,7 +39,7 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<Loader />}>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/login" element={<><LoginPage /><footer className="py-4 text-center text-sm"><a data-apoiar-open="" aria-haspopup="dialog" className="underline" href="https://danielpro.dev/apoiar/">Support DanielPro</a></footer></>} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
             <Route index element={<DashboardPage />} />
