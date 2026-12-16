@@ -35,6 +35,25 @@ The app will be available at **http://localhost:5173**
 
 - **Email:** demo@healthzone.app
 - **Password:** demo123
+- Username `demo` also signs in with the same password. The live Express API only knows that username; the email is accepted in browser demo mode. The login field stays `demo` until demo mode is confirmed, so a running API still accepts the prefilled form.
+
+## Browser demo mode
+
+The public website at [https://project-54dd8.vercel.app](https://project-54dd8.vercel.app) currently has no API: `GET /api/health` returns 404, so sign-in cannot reach Express. **This repository change does not redeploy that website.** It stays on the previous build until the owner redeploys.
+
+On startup the client calls `GET /api/health` with a 2.5s timeout.
+
+- If the response is `{ "status": "ok" }`, pages keep using the Express API exactly as before. Server behaviour is unchanged.
+- If the check fails (network error, 404, or timeout), the app enters demo mode. The same axios paths are answered from one `localStorage` key, `hz_demo_v1`.
+
+Demo sign-in is `demo@healthzone.app` / `demo123`. Any other password is rejected with the login page's existing error. Register can add another user in this browser. Water, heart rate, medications, allergies, conditions, emergency contacts, appointments, settings, and tips are stored together. The seeded rows are sample demo data, not medical records. Logout clears the session and leaves that database in place.
+
+While demo mode is on, the login screen and the app shell show: «Modo de demonstração neste browser — o servidor não está disponível. Os dados ficam neste dispositivo.»
+
+```bash
+node tests/demo-store.test.mjs
+cd client && npx tsc --noEmit
+```
 
 ## Tech Stack
 

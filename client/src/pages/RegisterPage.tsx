@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Activity, UserPlus, Lock, User } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import api from '../services/api';
+import DemoModeBanner from '../components/common/DemoModeBanner';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 
@@ -44,6 +45,7 @@ export default function RegisterPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <DemoModeBanner variant="inline" />
           {error && <div className="text-sm text-red-500 bg-red-50 dark:bg-red-500/10 px-4 py-2 rounded-xl">{error}</div>}
           <div className="relative">
             <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 mt-3" />
