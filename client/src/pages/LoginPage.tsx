@@ -1,19 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Activity, User, Lock } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import api from '../services/api';
+import { useDemoMode } from '../services/demoMode';
+import DemoModeBanner from '../components/common/DemoModeBanner';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 
 export default function LoginPage() {
+  const demo = useDemoMode((s) => s.demo);
   const [username, setUsername] = useState('demo');
+  const [usernameEdited, setUsernameEdited] = useState(false);
   const [password, setPassword] = useState('demo123');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const setAuth = useAuthStore((s) => s.setAuth);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (demo && !usernameEdited) setUsername('demo@healthzone.app');
+  }, [demo, usernameEdited]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,10 +51,11 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <DemoModeBanner variant="inline" />
           {error && <div className="text-sm text-red-500 bg-red-50 dark:bg-red-500/10 px-4 py-2 rounded-xl">{error}</div>}
           <div className="relative">
             <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 mt-3" />
-            <Input label="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="pl-10" placeholder="your username" required autoFocus />
+            <Input label="Username" value={username} onChange={(e) => { setUsernameEdited(true); setUsername(e.target.value); }} className="pl-10" placeholder="demo@healthzone.app" required autoFocus />
           </div>
           <div className="relative">
             <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 mt-3" />
@@ -59,7 +68,7 @@ export default function LoginPage() {
           Don't have an account? <Link to="/register" className="text-primary-500 font-semibold hover:underline">Create one</Link>
         </p>
         <div className="mt-4 p-3 rounded-xl bg-primary-50 dark:bg-primary-500/10 text-center">
-          <p className="text-xs text-primary-600 dark:text-primary-300 font-medium">🔑 Demo Account: <strong>demo</strong> / <strong>demo123</strong></p>
+          <p className="text-xs text-primary-600 dark:text-primary-300 font-medium">🔑 Demo: <strong>demo@healthzone.app</strong> / <strong>demo123</strong></p>
         </div>
       </motion.div>
     </div>

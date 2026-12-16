@@ -25,6 +25,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ user });
   },
   logout: () => {
+    // Session only. The demo database (hz_demo_v1) stays on this device.
     localStorage.removeItem('hz_token');
     localStorage.removeItem('hz_user');
     set({ user: null, token: null, isAuthenticated: false });
