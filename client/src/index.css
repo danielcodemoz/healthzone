@@ -55,3 +55,20 @@
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { @apply bg-surface-300 dark:bg-surface-700 rounded-full; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-surface-400 dark:bg-surface-600; }
+
+/* HealthZone: comfortable wellness workspace */
+html { scrollbar-width: thin; scrollbar-color: #0d9488 transparent; }
+body { overflow-x: hidden; }
+.glass-card { border-radius: 18px; border: 1px solid rgb(148 163 184 / .18); }
+.btn-primary, .btn-ghost { min-height: 44px; }
+.input-field { min-height: 46px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #0d9488; outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .glass-card { overflow-wrap: anywhere; }
+  .btn-primary, .btn-ghost { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
