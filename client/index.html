@@ -9,7 +9,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>HealthZone — Personal Health Assistant</title>
-  </head>
+  <style>
+
+#root nav[aria-label="Quick actions"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px;margin-block:18px}#root nav[aria-label="Quick actions"] a{min-height:48px;display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 16px;border:1px solid #7170d42b;background:linear-gradient(115deg,#6665ec19,#66caf11a)}#root nav[aria-label="Quick actions"] a:hover{box-shadow:0 4px 14px #7572dc24}#root main h1{letter-spacing:-.035em;text-wrap:balance}#root main{font-variant-numeric:tabular-nums;min-width:0}#root main input{max-width:100%}
+:is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--accent,#879efa);outline-offset:3px}
+@media(pointer:coarse){button:not(.cell){min-height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,a,input{transition:none!important}}
+</style>
+</head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
