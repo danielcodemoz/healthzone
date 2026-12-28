@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Droplets, Heart, Scale, Pill, Trophy, Zap } from 'lucide-react';
 import api from '../services/api';
@@ -43,11 +44,18 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const user = useAuthStore((s) => s.user);
 
+  const [attempt, retry] = useState(0);
   useEffect(() => {
-    Promise.all([api.get('/analytics/overview'), api.get('/tips?limit=3')])
-      .then(([a, t]) => { setData(a.data); setTips(t.data); })
-      .finally(() => setLoading(false));
-  }, []);
+    let active = true;
+    api.get('/analytics/overview')
+      .then(result => { if (active) setData(result.data); })
+      .catch(() => { if (active) setData(null); })
+      .finally(() => { if (active) setLoading(false); });
+    api.get('/tips?limit=3')
+      .then(result => { if (active && Array.isArray(result.data)) setTips(result.data); })
+      .catch(() => { if (active) setTips([]); });
+    return () => { active = false; };
+  }, [attempt]);
 
   if (loading) return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -55,7 +63,16 @@ export default function DashboardPage() {
     </div>
   );
 
-  const d = data!;
+  if (!data) return (
+    <Card className="space-y-4">
+      <p role="alert">Your overview is unavailable. Check your connection and try again.</p>
+      <button className="rounded-xl px-5 py-3 bg-primary-700 text-white" onClick={() => {
+        setLoading(true);
+        retry(n => n + 1);
+      }}>Try again</button>
+    </Card>
+  );
+  const d = data;
   const bmiInfo = d.bmi ? getBmiLabel(d.bmi) : null;
   const hrInfo = d.heartRate ? getHrStatus(d.heartRate) : null;
 
@@ -68,6 +85,18 @@ export default function DashboardPage() {
         </h1>
         <p className="text-surface-500 mt-1">Here's your wellness overview for today</p>
       </motion.div>
+
+      <nav aria-label="Quick actions" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {([
+          ['/water', Droplets, 'Log water'],
+          ['/heart-rate', Heart, 'Log heart rate'],
+          ['/analytics', Zap, 'View trends'],
+        ] as const).map(([to, Icon, title]) => (
+          <Link key={to} to={to} className="flex items-center gap-3 rounded-2xl px-4 py-3 bg-primary-500/10 hover:bg-primary-500/20 focus-visible:ring-2 focus-visible:ring-primary-500 text-sm font-semibold">
+            <Icon size={19} aria-hidden />{title}<span aria-hidden className="ml-auto">→</span>
+          </Link>
+        ))}
+      </nav>
 
       {/* Main widgets */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
