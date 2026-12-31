@@ -72,3 +72,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+@media (max-width: 640px) {
+  .input-field { font-size: 16px; min-height: 44px; }
+  [role="dialog"] { max-height: calc(100dvh - 2rem); overflow-wrap: anywhere; }
+}
+:where(button,a,input,select,textarea):focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
