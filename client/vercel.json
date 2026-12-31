@@ -1,0 +1,44 @@
+{
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/water",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/heart-rate",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/medical",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/analytics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tips",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/telemedicine",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/emergency",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/settings",
+      "destination": "/index.html"
+    }
+  ]
+}
