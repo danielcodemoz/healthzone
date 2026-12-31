@@ -59,7 +59,7 @@ export default function Modal({ open, onClose, title, children, size = 'md' }: P
                 event.preventDefault();
                 controls[event.shiftKey ? controls.length - 1 : 0]?.focus();
               }
-            }
+            }}
             onClick={(e) => e.stopPropagation()}
           >
             {title && (
